@@ -1,6 +1,6 @@
 {
   "name": "puppyconfig",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Simple JSON backed configuration manager with optional logging",
   "type": "module",
   "main": "./src/index.js",

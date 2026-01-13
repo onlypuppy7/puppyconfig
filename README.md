@@ -2,6 +2,8 @@
 
 [On npm @ https://www.npmjs.com/package/puppyconfig](https://www.npmjs.com/package/puppyconfig)
 
+[And GitHub @ https://github.com/onlypuppy7/puppyconfig](https://github.com/onlypuppy7/puppyconfig)
+
 Configs, ported to npm. Another useless file taken out of my projects!
 
 ## Install
