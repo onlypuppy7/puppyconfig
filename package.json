@@ -1,0 +1,26 @@
+{
+  "name": "puppyconfig",
+  "version": "1.0.0",
+  "description": "Simple JSON backed configuration manager with optional logging",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "keywords": [
+    "config",
+    "configuration",
+    "json",
+    "settings",
+    "config-manager",
+    "node"
+  ],
+  "scripts": {
+    "test": "node src/tests/test.js"
+  },
+  "author": "onlypuppy7",
+  "license": "MIT",
+  "dependencies": {
+    "puppylog": "^1.0.5"
+  }
+}
