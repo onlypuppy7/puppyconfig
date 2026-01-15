@@ -2,7 +2,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import log from 'puppylog';
 
+/**
+ * Simple JSON backed config manager with auto create and persistence.
+ */
 export class Config {
+    /**
+     * @param {Object} info
+     * @param {string} [info.configPath] Path to the config file
+     * @param {Object} [info.defaultConfig] Default config written if file does not exist
+     * @param {boolean} [info.logLoad=true] Whether to log when loading config
+     * @param {boolean} [info.logSave=true] Whether to log when saving config
+     */
     constructor(info) {
         this.configPath = info.configPath || path.join('store', 'config', 'config.json');
         this.defaultConfig = info.defaultConfig || {};
@@ -13,6 +23,11 @@ export class Config {
         this.load();
     };
 
+
+    /**
+     * Loads config from disk, creating directories and default file if needed.
+     * Merges loaded values directly onto the instance.
+     */
     load() {
         //create dir if no exist
         const configDir = path.dirname(this.configPath);
@@ -31,12 +46,23 @@ export class Config {
         Object.assign(this, JSON.parse(fileContent));
     };
 
+
+    /**
+     * Saves the current config state to disk.
+     */
     save() {
         const fileContent = JSON.stringify(this.export(), null, 1);
         fs.writeFileSync(this.configPath, fileContent, 'utf8');
         this.__logSave && log.info("Saved config file: "+this.configPath);
     };
 
+
+    /**
+     * Returns a plain object representation of the config,
+     * excluding internal fields and methods.
+     *
+     * @returns {Object}
+     */
     export() {
         const serializableConfig = Object.fromEntries(
             Object.entries(this).filter(([key, value]) =>

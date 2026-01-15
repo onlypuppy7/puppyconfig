@@ -1,4 +1,4 @@
-import Config from '../index.js';
+import Config from 'puppyconfig';
 
 const config = new Config({
     configPath: './config.json',
