@@ -1,6 +1,6 @@
 {
   "name": "puppyconfig",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Simple JSON backed configuration manager with optional logging",
   "type": "module",
   "types": "./index.d.ts",
@@ -17,11 +17,12 @@
     "node"
   ],
   "scripts": {
-    "test": "node src/tests/test.js"
+    "test": "node src/tests/test.js && node src/tests/test.jsonc.js"
   },
   "author": "onlypuppy7",
   "license": "MIT",
   "dependencies": {
+    "comment-json": "^5.0.0",
     "puppylog": "^1.0.5"
   }
 }

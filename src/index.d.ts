@@ -11,6 +11,7 @@ export class Config {
 
     constructor(info: ConfigInfo);
 
+    isJsonc(): boolean;
     load(): void;
     save(): void;
 

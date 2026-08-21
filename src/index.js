@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import log from 'puppylog';
+import * as CJSON from 'comment-json';
 
 /**
  * Simple JSON backed config manager with auto create and persistence.
@@ -25,6 +26,14 @@ export class Config {
 
 
     /**
+     * Whether configPath points to a .jsonc file, enabling comment preservation.
+     */
+    isJsonc() {
+        return path.extname(this.configPath) === '.jsonc';
+    };
+
+
+    /**
      * Loads config from disk, creating directories and default file if needed.
      * Merges loaded values directly onto the instance.
      */
@@ -37,13 +46,18 @@ export class Config {
 
         if (!fs.existsSync(this.configPath)) {
             let defaultConfig = this.defaultConfig;
-            fs.writeFileSync(this.configPath, JSON.stringify(defaultConfig, null, 2), 'utf8');
+            const defaultContent = this.isJsonc() ? CJSON.stringify(defaultConfig, null, 2) : JSON.stringify(defaultConfig, null, 2);
+            fs.writeFileSync(this.configPath, defaultContent, 'utf8');
             this.__logSave && log.info("Copied default config file: "+this.configPath);
         };
 
         this.__logLoad && log.info("Loaded config file: "+this.configPath);
         const fileContent = fs.readFileSync(this.configPath, 'utf8');
-        Object.assign(this, JSON.parse(fileContent));
+        if (this.isJsonc()) {
+            CJSON.assign(this, CJSON.parse(fileContent));
+        } else {
+            Object.assign(this, JSON.parse(fileContent));
+        };
     };
 
 
@@ -51,7 +65,8 @@ export class Config {
      * Saves the current config state to disk.
      */
     save() {
-        const fileContent = JSON.stringify(this.export(), null, 1);
+        const exported = this.export();
+        const fileContent = this.isJsonc() ? CJSON.stringify(exported, null, 1) : JSON.stringify(exported, null, 1);
         fs.writeFileSync(this.configPath, fileContent, 'utf8');
         this.__logSave && log.info("Saved config file: "+this.configPath);
     };
@@ -64,13 +79,11 @@ export class Config {
      * @returns {Object}
      */
     export() {
-        const serializableConfig = Object.fromEntries(
-            Object.entries(this).filter(([key, value]) =>
-                typeof value !== 'function' && !['configPath', 'defaultConfig', '__logLoad', '__logSave'].includes(key)
-            )
+        const keys = Object.keys(this).filter(key =>
+            typeof this[key] !== 'function' && !['configPath', 'defaultConfig', '__logLoad', '__logSave'].includes(key)
         );
 
-        return serializableConfig;
+        return this.isJsonc() ? CJSON.assign({}, this, keys) : Object.fromEntries(keys.map(key => [key, this[key]]));
     };
 };
 

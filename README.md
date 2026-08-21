@@ -38,3 +38,5 @@ const config2 = new Config({
 
 console.log('Reloaded Config:', config2.export());
 ```
+
+If `configPath` ends in `.jsonc`, comments in the file are preserved across `save()`.
