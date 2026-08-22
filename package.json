@@ -8,6 +8,10 @@
   "exports": {
     ".": "./src/index.js"
   },
+  "files": [
+    "src/index.js",
+    "src/index.d.ts"
+  ],
   "keywords": [
     "config",
     "configuration",
@@ -17,7 +21,8 @@
     "node"
   ],
   "scripts": {
-    "test": "node src/tests/test.js && node src/tests/test.jsonc.js"
+    "test": "node src/tests/test.js && node src/tests/test.jsonc.js",
+    "publish": "npm publish --access public"
   },
   "author": "onlypuppy7",
   "license": "MIT",
